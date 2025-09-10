@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wallet"></i> Expense Tracker</h1>
+            <p>Manage your finances with ease</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="summary-container">
+            <div class="summary-card income">
+                <div class="card-header">
+                    <i class="fas fa-arrow-up"></i>
+                    <h3>Total Income</h3>
+                </div>
+                <p class="amount" id="totalIncome">$0.00</p>
+            </div>
+            <div class="summary-card expense">
+                <div class="card-header">
+                    <i class="fas fa-arrow-down"></i>
+                    <h3>Total Expenses</h3>
+                </div>
+                <p class="amount" id="totalExpenses">$0.00</p>
+            </div>
+            <div class="summary-card balance">
+                <div class="card-header">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Net Balance</h3>
+                </div>
+                <p class="amount" id="netBalance">$0.00</p>
+            </div>
+        </div>
+
+        <!-- Transaction Form -->
+        <div class="form-container">
+            <h2>Add Transaction</h2>
+            <form id="transactionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="type">Type</label>
+                        <select id="type" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="Enter description" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" min="0" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add Transaction
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="cancelEdit" style="display: none;">
+                        <i class="fas fa-times"></i> Cancel Edit
+                    </button>
+                </div>
+            </form>
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+
+        <!-- Filter and Controls -->
+        <div class="controls-container">
+            <div class="filter-group">
+                <label for="filterCategory">Filter by Category:</label>
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filterType">Filter by Type:</label>
+                <select id="filterType">
+                    <option value="">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-info" id="exportBtn">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+                <button class="btn btn-info" id="importBtn">
+                    <i class="fas fa-upload"></i> Import Data
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button class="btn btn-warning" id="clearAllBtn">
+                    <i class="fas fa-trash-alt"></i> Clear All
+                </button>
+            </div>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="chart-container">
+            <h3>Expense Distribution</h3>
+            <canvas id="expenseChart"></canvas>
+            <p id="noDataMessage" style="display: none; text-align: center; color: #666;">
+                No expense data available for chart
+            </p>
+        </div>
+
+        <!-- Transactions List -->
+        <div class="transactions-container">
+            <h2>Transaction History</h2>
+            <div id="transactionsList">
+                <p class="no-transactions">No transactions yet. Add your first transaction above!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
